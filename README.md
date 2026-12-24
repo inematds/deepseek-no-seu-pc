@@ -46,7 +46,7 @@ Este kit serve para você decidir se vale rodar o novo DeepSeek no seu computado
 **E o que vem junto:**
 
 - **[Calculadora no navegador](calculadora/)**: a mesma conta, em português, inglês e espanhol.
-- **[Tabela das 11 versões](dados/versoes.json)**: tamanho, memória mínima e perda, com a data da leitura.
+- **[Tabela das 11 versões](dados/versoes.json)**: oito comuns e três sem trava (de um mesmo publicador, como exemplo): tamanho, memória mínima e perda, com a data da leitura.
 - **[Playbook](PLAYBOOK.md)**: o passo a passo para montar tudo do zero e atualizar os números.
 - **[Exemplo de teste](exemplo/)**: um resultado fictício para ver a recontagem.
 - **[22 testes](testes/)**: conferem se o programa e a calculadora dão a mesma resposta.
@@ -67,7 +67,7 @@ python3 cabe.py cabe
 | Comando | Exemplo |
 |---|---|
 | `cabe` | `python3 cabe.py cabe --ram 64 --vram 24 --ssd 500 --mbps 300` (sem números, lê a máquina) |
-| `cabe --sem-trava` | mostra as três versões sem trava |
+| `cabe --sem-trava` | mostra três versões sem trava de um publicador, como exemplo; para outra, leia a página com `cartao` |
 | `custo` | `python3 cabe.py custo --entrada 50 --saida 10 --maquina 4000 --watts 200 --kwh 0.17` |
 | `cartao` | `python3 cabe.py cartao unsloth/DeepSeek-V4.1-Flash-1214-GGUF` |
 | `recibo` | `python3 cabe.py recibo exemplo/recibo-ficticio.jsonl --diz 8/10` |
@@ -99,7 +99,7 @@ O kit para na decisão. Para abrir o modelo, siga o [guia da Unsloth](https://un
 Em 24/12/2026, sem baixar nem rodar o modelo:
 
 - A soma das partes bate com o download publicado nas 11 versões.
-- O resultado bruto da menor versão sem trava (128 GB, 1,68 bit por peso) foi recontado: **143 de 200**, sendo 62 de 100 em álgebra abstrata e 81 de 100 em anatomia. São só duas matérias.
+- O resultado bruto de uma versão sem trava feita para 128 GB (1,68 bit por peso; há várias, de autores diferentes) foi recontado: **143 de 200**, sendo 62 de 100 em álgebra abstrata e 81 de 100 em anatomia. São só duas matérias.
 - Os placares famosos do DeepSeek 1214 são do **modelo original**. No [cartão oficial](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214): Terminal-Bench 4.1, 61,1 contra 66,4 do Claude Opus 5.5 e 61,5 do GPT 6.2 Sol; em matemática de pesquisa, 65,7 contra 81,3 e 86,2. A própria DeepSeek escreve que ele ainda fica atrás dos melhores modelos fechados.
 - "Mesma palavra que o original" é a concordância top-1 média da [tabela da Unsloth](https://unsloth.ai/docs/models/deepseek-v4.1-flash) para o 1214. As versões sem trava não publicaram esse número.
 

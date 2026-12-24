@@ -92,6 +92,8 @@ def cmd_cabe(a):
         print(f"{r['id']:<15}{r['bits']:<18}{num(r['baixar']):>6} GB  {fid:>17}  {r['veredito']}: {r['motivo']}")
     m = melhor(lista)
     print()
+    if a.sem_trava:
+        print("Exemplo de um publicador; há várias versões sem trava. Antes de baixar outra, leia a página dela: cabe.py cartao dono/modelo")
     if m:
         print(f"Sugestão: {m['id']} ({m['veredito']}). Download de {num(m['baixar'])} GB: "
               f"{num(horas_download(m['baixar'], a.mbps))} h numa internet de {a.mbps} Mbps.")
