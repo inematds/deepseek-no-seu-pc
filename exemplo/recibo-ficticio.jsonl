@@ -1,0 +1,10 @@
+{"idx": 1, "subject": "receitas", "gold": "B", "pred": "B", "correct": true}
+{"idx": 2, "subject": "receitas", "gold": "A", "pred": "C", "correct": false}
+{"idx": 3, "subject": "receitas", "gold": "D", "pred": "D", "correct": true}
+{"idx": 4, "subject": "receitas", "gold": "C", "pred": "C", "correct": true}
+{"idx": 5, "subject": "receitas", "gold": "A", "pred": "A", "correct": true}
+{"idx": 6, "subject": "planilha", "gold": "B", "pred": "B", "correct": true}
+{"idx": 7, "subject": "planilha", "gold": "D", "pred": "A", "correct": false}
+{"idx": 8, "subject": "planilha", "gold": "C", "pred": "C", "correct": true}
+{"idx": 9, "subject": "planilha", "gold": "A", "pred": "A", "correct": true}
+{"idx": 10, "subject": "planilha", "gold": "B", "pred": "B", "correct": true}
