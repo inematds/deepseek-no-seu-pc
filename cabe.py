@@ -73,6 +73,11 @@ def melhor(lista):
     return min(justo, key=lambda r: r["do_ssd"]) if justo else None
 
 
+def falta_de_disco(lista):
+    """A menor versão que a memória aguenta e que só não cabe por falta de espaço no disco."""
+    return min((r for r in lista if r["veredito"] == "falta disco"), key=lambda r: r["baixar"], default=None)
+
+
 def horas_download(gb, mbps):
     return gb * 8000 / mbps / 3600
 
@@ -97,6 +102,9 @@ def cmd_cabe(a):
     if m:
         print(f"Sugestão: {m['id']} ({m['veredito']}). Download de {num(m['baixar'])} GB: "
               f"{num(horas_download(m['baixar'], a.mbps))} h numa internet de {a.mbps} Mbps.")
+    elif falta_de_disco(lista):
+        f = falta_de_disco(lista)
+        print(f"A memória dá, o que falta é disco: libere mais {num(f['baixar'] - ssd)} GB para baixar a {f['id']}.")
     else:
         print("Nenhuma versão cabe nesta máquina. Use pela API (veja `custo`) ou um modelo menor (veja o README).")
     print("\n\"Mesma palavra\": quantas vezes a versão menor escolhe a mesma próxima palavra que o modelo original (medido pela Unsloth).")
@@ -124,10 +132,11 @@ def cmd_custo(a):
         print(f"  {nome:<42} US$ {num(custo_mes(a.entrada, a.saida, p[k]), 2)}")
     if a.maquina:
         luz = a.watts / 1000 * a.horas * 30 * a.kwh
-        api = custo_mes(a.entrada, a.saida, p["deepseek_pico"])
-        m = meses_para_pagar(a.maquina, luz, api)
-        print(f"\nMáquina de US$ {num(a.maquina, 0)} + luz de US$ {num(luz, 2)} por mês, contra a API no pico:")
-        print("  A luz já custa mais que a API: a máquina não se paga por preço." if m is None else f"  Empata em {num(m, 0)} meses ({num(m / 12)} anos).")
+        print(f"\nMáquina de US$ {num(a.maquina, 0)} + luz de US$ {num(luz, 2)} por mês:")
+        for nome, k in (("DeepSeek pela API, no pico", "deepseek_pico"), ("Claude Opus 5.5 pela API", "claude_opus_5_5")):
+            m = meses_para_pagar(a.maquina, luz, custo_mes(a.entrada, a.saida, p[k]))
+            print(f"  Contra o {nome}: " + ("a luz já custa mais que a API; não se paga por preço." if m is None else f"empata em {num(m, 0)} meses ({num(m / 12)} anos)."))
+        print("  A versão que cabe em casa não tem a mesma qualidade do Claude, e a velocidade não foi medida.")
         print("  Ela pode valer por outro motivo: o texto não sai do seu computador.")
     print("\nPreços oficiais lidos em 24/12/2026. Confira antes de decidir: eles mudam.")
     return 0

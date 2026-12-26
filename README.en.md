@@ -45,11 +45,11 @@ This kit helps you decide whether it is worth running the new DeepSeek on your c
 
 **And what comes with it:**
 
-- **[Calculator in the browser](calculadora/)**: the same calculation, in Portuguese, English and Spanish.
+- **[Calculator in the browser](calculadora/)**: whether it fits, what it costs over the internet and how long the machine takes to pay for itself, in Portuguese, English and Spanish.
 - **[Table of the 11 versions](dados/versoes.json)**: eight regular and three uncensored (from a single publisher, as an example): size, minimum memory and loss, with the date they were read.
 - **[Playbook](PLAYBOOK.en.md)**: the step-by-step to build everything from scratch and update the numbers.
 - **[Test example](exemplo/)**: a fictional result so you can see the recount.
-- **[22 tests](testes/)**: they check that the program and the calculator give the same answer.
+- **[25 tests](testes/)**: they check that the program and the calculator give the same answer.
 
 ---
 
@@ -101,7 +101,7 @@ The kit stops at the decision. To open the model, follow the [Unsloth guide](htt
 On December 24, 2026, without downloading or running the model:
 
 - The sum of the parts matches the published download for all 11 versions.
-- The raw result of an uncensored version made for 128 GB (1.68 bits per weight; there are several, from different authors) was recounted: **143 out of 200**, with 62 out of 100 in abstract algebra and 81 out of 100 in anatomy. That is only two subjects.
+- The raw result of an uncensored version made for 128 GB (1.68 bits per weight; there are several, from different authors) was recounted: **143 out of 200**, with 62 out of 100 in abstract algebra and 81 out of 100 in anatomy. That is only two subjects. On the same test, the publisher reports 171 for the original model and 169 for the largest uncensored version; neither has a file to recount.
 - The famous DeepSeek 1214 scores belong to the **original model**. On the [official card](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214): Terminal-Bench 4.1, 61.1 versus 66.4 for Claude Opus 5.5 and 61.5 for GPT 6.2 Sol; in research math, 65.7 versus 81.3 and 86.2. DeepSeek itself writes that it still trails the best closed models.
 - "Same word as the original" is the average top-1 agreement from the [Unsloth table](https://unsloth.ai/docs/models/deepseek-v4.1-flash) for 1214. The uncensored versions did not publish this number.
 

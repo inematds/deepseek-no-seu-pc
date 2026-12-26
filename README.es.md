@@ -47,11 +47,11 @@ Aviso: los comandos están en portugués y las respuestas del programa también 
 
 **Y lo que viene junto:**
 
-- **[Calculadora en el navegador](calculadora/)**: la misma cuenta, en portugués, inglés y español.
+- **[Calculadora en el navegador](calculadora/)**: si cabe, cuánto cuesta por internet y en cuánto tiempo se paga la máquina, en portugués, inglés y español.
 - **[Tabla de las 11 versiones](dados/versoes.json)**: ocho comunes y tres sin censura (de un mismo publicador, como ejemplo): tamaño, memoria mínima y pérdida, con la fecha de la lectura.
 - **[Playbook](PLAYBOOK.es.md)**: el paso a paso para armar todo desde cero y actualizar los números.
 - **[Ejemplo de prueba](exemplo/)**: un resultado ficticio para ver el recuento.
-- **[22 pruebas](testes/)**: verifican que el programa y la calculadora den la misma respuesta.
+- **[25 pruebas](testes/)**: verifican que el programa y la calculadora den la misma respuesta.
 
 ---
 
@@ -101,7 +101,7 @@ El kit se detiene en la decisión. Para abrir el modelo, sigue la [guía de Unsl
 El 24/12/2026, sin descargar ni ejecutar el modelo:
 
 - La suma de las partes coincide con la descarga publicada en las 11 versiones.
-- El resultado bruto de una versión sin censura hecha para 128 GB (1.68 bits por peso; hay varias, de autores diferentes) fue recontado: **143 de 200**, con 62 de 100 en álgebra abstracta y 81 de 100 en anatomía. Son solo dos materias.
+- El resultado bruto de una versión sin censura hecha para 128 GB (1.68 bits por peso; hay varias, de autores diferentes) fue recontado: **143 de 200**, con 62 de 100 en álgebra abstracta y 81 de 100 en anatomía. Son solo dos materias. En la misma prueba, quien las publicó informa 171 para el modelo original y 169 para la versión sin censura más grande; ninguno tiene archivo para recontar.
 - Los puntajes famosos de DeepSeek 1214 son del **modelo original**. En la [tarjeta oficial](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214): Terminal-Bench 4.1, 61.1 contra 66.4 de Claude Opus 5.5 y 61.5 de GPT 6.2 Sol; en matemática de investigación, 65.7 contra 81.3 y 86.2. La propia DeepSeek escribe que todavía queda por detrás de los mejores modelos cerrados.
 - "Misma palabra que el original" es la concordancia top-1 promedio de la [tabla de Unsloth](https://unsloth.ai/docs/models/deepseek-v4.1-flash) para el 1214. Las versiones sin censura no publicaron ese número.
 

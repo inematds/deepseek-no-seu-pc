@@ -51,12 +51,23 @@ class Conta(unittest.TestCase):
         self.assertEqual(c, 1)
         self.assertIn("Nenhuma versão cabe", s)
 
+    def test_so_falta_disco_nao_diz_que_nao_cabe(self):
+        c, s = roda("cabe", "--ram", "128", "--ssd", "100")
+        self.assertEqual(c, 1)
+        self.assertIn("libere mais 133,0 GB para baixar a UD-IQ1_S", s)
+        self.assertNotIn("Nenhuma versão cabe", s)
+
 
 class Custo(unittest.TestCase):
     def test_precos(self):
         p = cabe.dados()["precos_usd_por_milhao"]
         self.assertAlmostEqual(cabe.custo_mes(50, 10, p["deepseek_pico"]), 27)
         self.assertAlmostEqual(cabe.custo_mes(50, 10, p["claude_opus_5_5"]), 400)
+
+    def test_empate_contra_os_dois(self):
+        s = roda("custo", "--entrada", "50", "--saida", "10", "--maquina", "4000", "--watts", "200", "--kwh", "0.17")[1]
+        self.assertIn("empata em 212 meses", s)
+        self.assertIn("empata em 10 meses", s)
 
     def test_nunca_se_paga(self):
         self.assertIsNone(cabe.meses_para_pagar(4000, 30, 27))
@@ -131,6 +142,18 @@ class Pagina(unittest.TestCase):
         nomes = {"cabe": "cabe", "cabe justo": "justo", "não cabe": "nao", "falta disco": "disco"}
         esperado = [[nomes[cabe.avaliar(v, m, s)["veredito"]] for v in cabe.dados()["versoes"]] for m, s in casos]
         self.assertEqual(json.loads(r.stdout), esperado)
+
+
+    def test_mesma_conta_de_empate(self):
+        js = re.search(r"/\*CONTA\*/(.*?)/\*FIM\*/", self.HTML, re.S).group(1)
+        casos = [(4000, 8.16, 27), (4000, 8.16, 400), (4000, 30, 27)]
+        try:
+            r = subprocess.run(["node", "-e", f"{js};console.log(JSON.stringify({json.dumps(casos)}.map(c=>empate(...c))))"], capture_output=True, text=True, timeout=30)
+        except FileNotFoundError:
+            self.skipTest("sem node")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        for a, b in zip(json.loads(r.stdout), (cabe.meses_para_pagar(*c) for c in casos)):
+            self.assertAlmostEqual(a, b) if b else self.assertIsNone(a)
 
 
 if __name__ == "__main__":

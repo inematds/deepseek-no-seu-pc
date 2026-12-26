@@ -45,11 +45,11 @@ Este kit serve para você decidir se vale rodar o novo DeepSeek no seu computado
 
 **E o que vem junto:**
 
-- **[Calculadora no navegador](calculadora/)**: a mesma conta, em português, inglês e espanhol.
+- **[Calculadora no navegador](calculadora/)**: se cabe, quanto sai pela internet e em quanto tempo a máquina se paga, em português, inglês e espanhol.
 - **[Tabela das 11 versões](dados/versoes.json)**: oito comuns e três sem trava (de um mesmo publicador, como exemplo): tamanho, memória mínima e perda, com a data da leitura.
 - **[Playbook](PLAYBOOK.md)**: o passo a passo para montar tudo do zero e atualizar os números.
 - **[Exemplo de teste](exemplo/)**: um resultado fictício para ver a recontagem.
-- **[22 testes](testes/)**: conferem se o programa e a calculadora dão a mesma resposta.
+- **[25 testes](testes/)**: conferem se o programa e a calculadora dão a mesma resposta.
 
 ---
 
@@ -99,7 +99,7 @@ O kit para na decisão. Para abrir o modelo, siga o [guia da Unsloth](https://un
 Em 24/12/2026, sem baixar nem rodar o modelo:
 
 - A soma das partes bate com o download publicado nas 11 versões.
-- O resultado bruto de uma versão sem trava feita para 128 GB (1,68 bit por peso; há várias, de autores diferentes) foi recontado: **143 de 200**, sendo 62 de 100 em álgebra abstrata e 81 de 100 em anatomia. São só duas matérias.
+- O resultado bruto de uma versão sem trava feita para 128 GB (1,68 bit por peso; há várias, de autores diferentes) foi recontado: **143 de 200**, sendo 62 de 100 em álgebra abstrata e 81 de 100 em anatomia. São só duas matérias. Na mesma prova, quem publicou relata 171 para o modelo original e 169 para a maior versão sem trava; esses dois não têm arquivo para recontar.
 - Os placares famosos do DeepSeek 1214 são do **modelo original**. No [cartão oficial](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214): Terminal-Bench 4.1, 61,1 contra 66,4 do Claude Opus 5.5 e 61,5 do GPT 6.2 Sol; em matemática de pesquisa, 65,7 contra 81,3 e 86,2. A própria DeepSeek escreve que ele ainda fica atrás dos melhores modelos fechados.
 - "Mesma palavra que o original" é a concordância top-1 média da [tabela da Unsloth](https://unsloth.ai/docs/models/deepseek-v4.1-flash) para o 1214. As versões sem trava não publicaram esse número.
 
