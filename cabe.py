@@ -4,7 +4,7 @@
 Só biblioteca padrão. Não baixa modelo, não carrega modelo e não chama IA.
 O único comando que usa a internet é `cartao` com um endereço do Hugging Face (só leitura).
 """
-import argparse, json, os, re, shutil, subprocess, sys, urllib.request
+import argparse, json, math, os, re, shutil, subprocess, sys, urllib.request
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
@@ -104,7 +104,7 @@ def cmd_cabe(a):
               f"{num(horas_download(m['baixar'], a.mbps))} h numa internet de {a.mbps} Mbps.")
     elif falta_de_disco(lista):
         f = falta_de_disco(lista)
-        print(f"A memória dá, o que falta é disco: libere mais {num(f['baixar'] - ssd)} GB para baixar a {f['id']}.")
+        print(f"A memória dá, o que falta é disco: libere mais {num(max(1, math.ceil(round(f['baixar'] - ssd, 6))), 0)} GB para baixar a {f['id']}.")
     else:
         print("Nenhuma versão cabe nesta máquina. Use pela API (veja `custo`) ou um modelo menor (veja o README).")
     print("\n\"Mesma palavra\": quantas vezes a versão menor escolhe a mesma próxima palavra que o modelo original (medido pela Unsloth).")

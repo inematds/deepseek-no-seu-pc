@@ -47,7 +47,7 @@ Aviso: los comandos están en portugués y las respuestas del programa también 
 
 **Y lo que viene junto:**
 
-- **[Calculadora en el navegador](calculadora/)**: si cabe, cuánto cuesta por internet y en cuánto tiempo se paga la máquina, en portugués, inglés y español.
+- **[Calculadora en el navegador](calculadora/?l=es)**: si cabe, cuánto cuesta por internet y en cuánto tiempo se paga la máquina, en portugués, inglés y español.
 - **[Tabla de las 11 versiones](dados/versoes.json)**: ocho comunes y tres sin censura (de un mismo publicador, como ejemplo): tamaño, memoria mínima y pérdida, con la fecha de la lectura.
 - **[Playbook](PLAYBOOK.es.md)**: el paso a paso para armar todo desde cero y actualizar los números.
 - **[Ejemplo de prueba](exemplo/)**: un resultado ficticio para ver el recuento.

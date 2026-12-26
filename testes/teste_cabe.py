@@ -54,7 +54,8 @@ class Conta(unittest.TestCase):
     def test_so_falta_disco_nao_diz_que_nao_cabe(self):
         c, s = roda("cabe", "--ram", "128", "--ssd", "100")
         self.assertEqual(c, 1)
-        self.assertIn("libere mais 133,0 GB para baixar a UD-IQ1_S", s)
+        self.assertIn("libere mais 133 GB para baixar a UD-IQ1_S", s)
+        self.assertIn("libere mais 1 GB", roda("cabe", "--ram", "128", "--ssd", "232.99")[1])
         self.assertNotIn("Nenhuma versão cabe", s)
 
 

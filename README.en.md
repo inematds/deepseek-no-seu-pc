@@ -45,7 +45,7 @@ This kit helps you decide whether it is worth running the new DeepSeek on your c
 
 **And what comes with it:**
 
-- **[Calculator in the browser](calculadora/)**: whether it fits, what it costs over the internet and how long the machine takes to pay for itself, in Portuguese, English and Spanish.
+- **[Calculator in the browser](calculadora/?l=en)**: whether it fits, what it costs over the internet and how long the machine takes to pay for itself, in Portuguese, English and Spanish.
 - **[Table of the 11 versions](dados/versoes.json)**: eight regular and three uncensored (from a single publisher, as an example): size, minimum memory and loss, with the date they were read.
 - **[Playbook](PLAYBOOK.en.md)**: the step-by-step to build everything from scratch and update the numbers.
 - **[Test example](exemplo/)**: a fictional result so you can see the recount.

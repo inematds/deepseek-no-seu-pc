@@ -76,7 +76,7 @@ Copy the calculation function into the JavaScript, between `/*CONTA*/` and `/*FI
 python3 -m unittest discover -s testes -p 'teste_*.py'
 ```
 
-Cases that can't be missing: 32 GB doesn't fit; 64 GB is a tight fit; 128 GB that show up as 126.7; short disk; sum equal to the published download; page and program with the same verdict on 24 machines.
+Cases that can't be missing: 32 GB doesn't fit; 64 GB is a tight fit; 128 GB that show up as 126.7; not enough disk space; sum equal to the published download; page and program with the same verdict on 24 machines.
 
 ## 7. New model
 
